@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhruvvvvv</title>
+
+  <!-- Classical high-contrast editorial serif fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Custom Cursor + Curved Hover Prompt -->
+  <div id="custom-cursor" aria-hidden="true">
+    <div id="cursor-ring"></div>
+    <div id="cursor-learn-more">
+      <svg viewBox="0 0 120 120" class="learn-more-arc">
+        <defs>
+          <path id="learnArcPath" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+        </defs>
+        <text>
+          <textPath href="#learnArcPath" startOffset="8%">L E A R N &nbsp; M O R E</textPath>
+        </text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 1. INTRO / SOUND GATE -->
+  <section id="intro-overlay" class="overlay active">
+    <div id="enter-sound-area" role="button" tabindex="0" aria-label="Click anywhere to turn on your sound">
+      <div class="diagonal-text">
+        <span class="step-1">CLICK</span>
+        <span class="step-2">ANYWHERE</span>
+        <span class="step-3">TO &nbsp; Enter &nbsp; THE</span>
+        <span class="step-4">CANVAS</span>
+      </div>
+    </div>
+    <button id="enter-silent-btn" class="text-link subtle-underline">
+      ENTER WITHOUT SOUND
+    </button>
+  </section>
+
+  <!-- 2. WELCOME REVEAL SEQUENCE -->
+  <section id="welcome-overlay" class="overlay hidden">
+    <div class="welcome-box">
+      <p class="welcome-line">
+        <span class="sm">WELCOME</span>
+      </p>
+      <p class="welcome-line">
+        <span class="sm">TO</span>
+        <span class="lg">DHRUV'S</span>
+        <span class="sm">DELULU</span>
+      </p>
+      <p class="welcome-line">
+        <span class="sm">OF</span>
+        <span class="lg">CREATIVE</span>
+        <span class="sm">&amp;</span>
+        <span class="lg">DESIGN ERA</span>
+      </p>
+      <p class="welcome-line">
+        <span class="sm">PIXELS</span>
+        <span class="lg">COMPOSING</span>
+      </p>
+      <div class="welcome-progress">
+        <div id="welcome-progress-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN 3D HUD -->
+  <main id="hud" class="hud hidden">
+    <header class="hud-header">
+      <h1 class="brand-name">DHRUV</h1>
+      <p class="brand-role">GRAPHIC DESIGNER</p>
+    </header>
+
+    <!-- Center Dynamic State -->
+    <div class="hud-center">
+      <button id="center-idle" class="center-index-btn">
+        <span class="plus">+</span>
+        <span class="label">INDEX VIEW</span>
+      </button>
+
+      <div id="center-project" class="center-project-info hidden">
+        <h2 id="hud-project-title"></h2>
+        <p id="hud-project-desc"></p>
+      </div>
+    </div>
+
+    <!-- Bottom Mixed-Scale Editorial Navigation -->
+    <footer class="hud-footer">
+      <nav class="editorial-nav" aria-label="Primary">
+        <div class="nav-row">
+          <span class="nav-sm">THE</span>
+          <button id="nav-work" class="nav-lg">WORK</button>
+          <span class="nav-sm">AND</span>
+          <button id="nav-about" class="nav-lg">ABOUT</button>
+          <span class="nav-sm">ME</span>
+        </div>
+        <div class="nav-row">
+          <span class="nav-sm">OR</span>
+          <button id="nav-contact" class="nav-lg">CONTACT</button>
+        </div>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Global Mute / Unmute Button for Subtle Background Music -->
+  <button id="mute-btn" class="mute-btn hidden" aria-label="Toggle Background Sound">
+    <svg id="mute-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <svg id="mute-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  </button>
+
+  <!-- 4. INDEX VIEW OVERLAY -->
+  <section id="index-overlay" class="overlay page-overlay hidden">
+    <div class="page-topbar">
+      <button id="close-index-btn" class="back-btn">&larr; BACK <span class="sub">TO 3D UNIVERSE</span></button>
+      <div class="topbar-brand">
+        <span>DHRUV GARG</span>
+        <small>POV: My Hard Drive</small>
+      </div>
+      <div class="spacer"></div>
+    </div>
+    <div id="index-grid" class="index-grid"></div>
+  </section>
+
+  <!-- 5. PROJECT DETAIL VIEW OVERLAY -->
+  <section id="detail-overlay" class="overlay page-overlay hidden">
+    <div class="detail-topbar">
+      <button id="detail-back-btn" class="back-btn">
+        &larr; BACK
+        <span class="sub">TO ALL PROJECTS</span>
+      </button>
+
+      <!-- Rotating Circular Text Badge (Cycles Project Artworks) -->
+      <button id="detail-badge" class="circular-badge" title="Next Artwork">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="badgeCircle" d="M 60,60 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" />
+          </defs>
+          <text>
+            <textPath href="#badgeCircle">BEHIND THE VISUALS &bull; BEHIND THE VISUALS &bull; </textPath>
+          </text>
+        </svg>
+        <span class="badge-dot"></span>
+      </button>
+    </div>
+
+    <div class="detail-hero">
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-desc" class="detail-desc"></p>
+
+      <button id="detail-more-btn" class="more-info-btn">
+        <span class="plus">+</span>
+        <span>MORE INFO</span>
+      </button>
+      <div id="detail-extra-info" class="detail-extra hidden"></div>
+
+      <!-- Main Artwork Preview -->
+      <div id="detail-media-box" class="detail-media-box">
+        <img id="detail-media-img" alt="Project preview" />
+        <button id="play-video-btn" class="play-video-btn">VIEW FULLSCREEN</button>
+      </div>
+
+      <!-- Artwork Image Gallery Strip -->
+      <div id="detail-gallery" class="detail-gallery"></div>
+    </div>
+
+    <div class="detail-bottom">
+      <nav class="editorial-nav compact" aria-label="Detail Navigation">
+        <div class="nav-row">
+          <span class="nav-sm">THE</span>
+          <button class="nav-lg js-open-work">WORK</button>
+          <span class="nav-sm">AND</span>
+          <button class="nav-lg js-open-about">ABOUT</button>
+          <span class="nav-sm">ME</span>
+        </div>
+        <div class="nav-row">
+          <span class="nav-sm">OR</span>
+          <button class="nav-lg js-open-contact">CONTACT</button>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 6. FULLSCREEN IMAGE / VIDEO LIGHTBOX MODAL -->
+  <div id="video-modal" class="overlay modal-overlay hidden">
+    <button id="close-video-btn" class="modal-close">CLOSE &times;</button>
+    <div id="video-player-container" class="video-player-container"></div>
+  </div>
+
+  <!-- 7. ABOUT OVERLAY -->
+  <section id="about-overlay" class="overlay page-overlay hidden">
+    <div class="page-topbar">
+      <button id="close-about-btn" class="back-btn">&larr; BACK <span class="sub">TO UNIVERSE</span></button>
+    </div>
+    <div class="editorial-article">
+      <h2>ABOUT</h2>
+      <p>
+        I'm a Design student turning abstract ideas into polished digital visuals and animation. Because the world clearly needs
+        fewer copy-paste brands, I obsess over the tiny details that make yours actually unique. Hire me.
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT OVERLAY -->
+  <section id="contact-overlay" class="overlay page-overlay hidden">
+    <div class="page-topbar">
+      <button id="close-contact-btn" class="back-btn">&larr; BACK <span class="sub">TO UNIVERSE</span></button>
+    </div>
+    <div class="editorial-article">
+      <h2>CONTACT</h2>
+      <p>FOR DESIGN INQUIRIES, COMMISSIONS, AND COLLABORATIONS:</p>
+      <p class="contact-email">Dhruvgarg1923@gmail.com</p>
+      <p class="muted">Punjab &bull; India</p>
+    </div>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
